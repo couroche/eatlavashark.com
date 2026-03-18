@@ -234,18 +234,35 @@
         <div class="success-msg" id="success-msg">🦈 You're on the list! We'll let you know when we launch.</div>
 
         <div class="usps">
-            <div class="usp"><span>🍎</span> Real fruit only</div>
-            <div class="usp"><span>🚫</span> No added sugar</div>
-            <div class="usp"><span>⚡</span> Wickedly sour</div>
+            <div class="usp"><span>🍎</span> Made with real fruits & veggies</div>
+            <div class="usp"><span>🚫</span> Zero added sugar</div>
+            <div class="usp"><span>✋</span> 3–4 simple ingredients</div>
+            <div class="usp"><span>🌱</span> Naturally gluten-free & vegan</div>
+            <div class="usp"><span>💪</span> 1g fiber per roll</div>
         </div>
     </div>
 
     <script>
         document.getElementById('signup-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            // For now, just show success message (can hook up to Klaviyo/Mailchimp later)
-            this.style.display = 'none';
-            document.getElementById('success-msg').style.display = 'block';
+            var email = this.querySelector('input[type="email"]').value;
+            var btn = this.querySelector('button');
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            // POST to Google Apps Script web app
+            fetch(SIGNUP_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'email=' + encodeURIComponent(email)
+            }).then(function() {
+                document.getElementById('signup-form').style.display = 'none';
+                document.getElementById('success-msg').style.display = 'block';
+            }).catch(function() {
+                btn.textContent = 'Try Again';
+                btn.disabled = false;
+            });
         });
     </script>
 </body>
