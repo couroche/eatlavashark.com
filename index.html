@@ -251,12 +251,11 @@
             btn.textContent = 'Sending...';
             btn.disabled = true;
 
-            // POST to Google Apps Script web app
-            fetch('https://script.google.com/macros/s/AKfycbwbIBhFjSybPq1FAoXuDZHuHdtK63gp3SrzyHRiFh8HYbWOIx65txMSojIGOhC-4rp9-g/exec', {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'email=' + encodeURIComponent(email)
+            // POST to Google Apps Script web app (GET with query param for reliable CORS)
+            var endpoint = 'https://script.google.com/macros/s/AKfycbwbIBhFjSybPq1FAoXuDZHuHdtK63gp3SrzyHRiFh8HYbWOIx65txMSojIGOhC-4rp9-g/exec';
+            fetch(endpoint + '?email=' + encodeURIComponent(email), {
+                method: 'GET',
+                mode: 'no-cors'
             }).then(function() {
                 document.getElementById('signup-form').style.display = 'none';
                 document.getElementById('success-msg').style.display = 'block';
